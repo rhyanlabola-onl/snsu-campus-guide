@@ -29,20 +29,17 @@ jobs:
         with:
           node-version: 22
           cache: npm
-          cache-dependency-path: snsu-app/package-lock.json
 
       - name: Install dependencies
-        working-directory: snsu-app
         run: npm ci
 
       - name: Build project
-        working-directory: snsu-app
         run: npm run build
 
       - name: Upload website
         uses: actions/upload-pages-artifact@v3
         with:
-          path: snsu-app/dist
+          path: ./dist
 
   deploy:
     environment:
